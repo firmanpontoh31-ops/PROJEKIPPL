@@ -17,8 +17,11 @@ return new class extends Migration
     {
         Schema::create('kategori', function (Blueprint $table) {
             $table->id();
-            $table->string('nama', 50)->unique();
+            $table->string('nama', 50);
             $table->enum('jenis', ['pengeluaran', 'pemasukan'])->default('pengeluaran');
+            // Nama kategori boleh sama untuk jenis berbeda (mis. "Lainnya"),
+            // tetapi tetap unik dalam satu jenis.
+            $table->unique(['nama', 'jenis']);
             $table->timestamps();
         });
     }

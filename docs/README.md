@@ -5,13 +5,16 @@ Folder ini disediakan sebagai tempat menyimpannya.
 
 ## File yang perlu ada
 
-| Tahap | Nama file yang disarankan |
-|---|---|
-| Tugas 1 | `docs/sesi-chat-tugas-1.pdf` |
-| UTS | `docs/sesi-chat-uts.pdf` |
-| UAS | `docs/sesi-chat-uas.pdf` |
+Transkrip disimpan di folder [`docs/sesi-chat/`](sesi-chat/).
 
-Pada tahap Tugas 1, cukup sediakan `docs/sesi-chat-tugas-1.pdf`.
+| Tahap | Lokasi file | Status |
+|---|---|---|
+| Tugas 1 | `docs/sesi-chat/tugas-1/sesi-chat-tugas-1.pdf` (dan `.md`) | Tersedia |
+| UTS | `docs/sesi-chat/uts/sesi-chat-uts.pdf` | Belum tersedia, perlu ekspor |
+| UAS | `docs/sesi-chat/uas/sesi-chat-uas.pdf` | Belum ada |
+
+File ekspor asli Tugas 1 di akar repository tidak dihapus. Salinannya ada di
+`docs/sesi-chat/tugas-1/`.
 
 ## Cara menyiapkan
 

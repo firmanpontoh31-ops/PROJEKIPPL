@@ -169,6 +169,19 @@
 
         .topbar-actions { display: flex; align-items: center; gap: .55rem; }
 
+        .topbar-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+        .topbar-nav a {
+            padding: .38rem .7rem;
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text-soft);
+            font-size: .82rem;
+            font-weight: 600;
+            transition: color .16s ease, background-color .16s ease;
+        }
+        .topbar-nav a:hover { color: var(--brand); background: var(--brand-soft); }
+        .topbar-nav a.aktif { color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+
         .chip-tugas {
             display: inline-flex;
             align-items: center;
@@ -505,6 +518,12 @@
                     <small>Pencatatan pengeluaran mahasiswa</small>
                 </span>
             </a>
+
+            <nav class="topbar-nav" aria-label="Navigasi utama">
+                <a href="{{ route('pengeluaran.index') }}" class="{{ request()->routeIs('pengeluaran.*') ? 'aktif' : '' }}">Pengeluaran</a>
+                <a href="{{ route('pemasukan.index') }}" class="{{ request()->routeIs('pemasukan.*') ? 'aktif' : '' }}">Pemasukan</a>
+                <a href="{{ route('riwayat.index') }}" class="{{ request()->routeIs('riwayat.*') ? 'aktif' : '' }}">Riwayat</a>
+            </nav>
 
             <div class="topbar-actions">
                 <span class="chip-tugas"><span class="dot" aria-hidden="true"></span> Tugas 1</span>

@@ -2,19 +2,21 @@
 
 **Aplikasi Pencatatan Pengeluaran Pribadi Mahasiswa Berbasis Web**
 
-Tugas 1 — Mata Kuliah Implementasi dan Pengujian Perangkat Lunak.
+UTS — Mata Kuliah Implementasi dan Pengujian Perangkat Lunak.
 
 Repository: <https://github.com/firmanpontoh31-ops/PROJEKIPPL>
 Branch versi Tugas 1: **`tugas-1`**
+Branch versi UTS: **`uts`**
 
 ---
 
 ## 1. Deskripsi Aplikasi
 
-CatatUang adalah aplikasi web untuk mencatat pengeluaran harian mahasiswa. Pengguna
-dapat mengisi nama pengeluaran, memilih kategori, memasukkan nominal dan tanggal,
-menambahkan keterangan opsional, lalu menyimpan catatan ke database. Hasil
-pencatatan langsung tampil pada daftar pengeluaran di halaman yang sama.
+CatatUang adalah aplikasi web untuk mencatat pengeluaran dan pemasukan harian
+mahasiswa. Pengguna dapat mengisi nama transaksi, memilih kategori, memasukkan
+nominal dan tanggal, menambahkan keterangan opsional, lalu menyimpan catatan ke
+database. Hasil pencatatan langsung tampil pada daftar di halaman yang sama, dan
+seluruh transaksi dapat dilihat pada halaman riwayat.
 
 Aplikasi dapat langsung dibuka dan dicoba **tanpa login** dan **tanpa registrasi**.
 
@@ -35,9 +37,11 @@ terstruktur sehingga data tersimpan rapi di database dan mudah dilihat kembali.
 
 Mahasiswa yang ingin mencatat pengeluaran pribadinya dengan cara yang sederhana.
 
-## 4. Fitur Utama (Ruang Lingkup Tugas 1)
+## 4. Fitur Utama (Ruang Lingkup UTS)
 
-Hanya **satu fitur utama**, yaitu **pencatatan pengeluaran**:
+Pada UTS ada **tiga fitur utama**:
+
+### 4.1 Pencatatan pengeluaran (dari Tugas 1)
 
 1. Melihat halaman utama aplikasi (tanpa login).
 2. Mengisi form pengeluaran: nama, kategori, nominal, tanggal, keterangan.
@@ -47,8 +51,26 @@ Hanya **satu fitur utama**, yaitu **pencatatan pengeluaran**:
 6. Melihat daftar pengeluaran yang benar-benar tersimpan di database.
 7. Total pengeluaran sederhana sebagai pendukung fitur pencatatan.
 
-**Tidak termasuk** pada tahap ini: pencatatan pemasukan, riwayat transaksi gabungan,
-dashboard keuangan, manajemen anggaran, laporan keuangan, login/registrasi.
+### 4.2 Pencatatan pemasukan (baru di UTS)
+
+1. Membuka halaman `/pemasukan`.
+2. Mengisi form pemasukan: nama, kategori pemasukan, nominal, tanggal, keterangan.
+3. Kategori pemasukan: Gaji, Beasiswa, Orang Tua, Lainnya.
+4. Validasi backend melalui `TransaksiValidationService::validatePemasukan()`.
+5. Data disimpan ke tabel `transaksi` dengan `jenis_transaksi = pemasukan`.
+6. Daftar pemasukan terbaru dan total pemasukan tampil di halaman yang sama.
+
+### 4.3 Riwayat transaksi (baru di UTS)
+
+1. Membuka halaman `/riwayat`.
+2. Menampilkan gabungan pemasukan dan pengeluaran, terbaru di atas.
+3. Pagination 15 data per halaman.
+4. Filter jenis transaksi: semua, pemasukan, pengeluaran.
+5. Filter rentang tanggal: `tanggal_awal` dan `tanggal_akhir`.
+6. Nominal tampil dalam format Rupiah dengan penanda jenis transaksi.
+
+**Tidak termasuk** pada tahap UTS: dashboard keuangan, manajemen anggaran, grafik,
+laporan keuangan, login/registrasi. Fitur tersebut direncanakan pada UAS.
 
 ## 5. Teknologi yang Digunakan
 
@@ -70,12 +92,18 @@ dashboard keuangan, manajemen anggaran, laporan keuangan, login/registrasi.
 
 ## 7. Cara Clone Repository
 
-Versi Tugas 1 berada pada branch `tugas-1` dan source code berada di akar repository
-(tidak di dalam subfolder).
+Source code berada di akar repository (tidak di dalam subfolder). Untuk versi UTS,
+clone branch `uts`:
+
+```bash
+git clone -b uts https://github.com/firmanpontoh31-ops/PROJEKIPPL.git catatuang
+cd catatuang
+```
+
+Untuk versi Tugas 1, ganti `uts` menjadi `tugas-1`:
 
 ```bash
 git clone -b tugas-1 https://github.com/firmanpontoh31-ops/PROJEKIPPL.git catatuang
-cd catatuang
 ```
 
 ### Strategi branch
@@ -83,11 +111,11 @@ cd catatuang
 | Branch | Isi |
 |---|---|
 | `tugas-1` | Versi yang dikumpulkan untuk Tugas 1: satu fitur utama, pencatatan pengeluaran |
+| `uts` | Versi UTS: pengeluaran, pemasukan, dan riwayat transaksi |
 | `main` | Titik awal pengembangan lanjutan menuju UTS dan UAS |
 
-Kedua branch saat ini menunjuk ke commit yang sama (versi Tugas 1). Pengembangan
-UTS/UAS dilakukan pada `main`, sehingga isi `tugas-1` tetap utuh sebagai arsip versi
-Tugas 1.
+Pengembangan UTS dilakukan pada branch `uts`, sehingga isi `tugas-1` tetap utuh
+sebagai arsip versi Tugas 1.
 
 ## 8. Cara Install Dependency
 
@@ -144,6 +172,7 @@ php artisan migrate --seed
 
 Seeder mengisi 8 kategori pengeluaran contoh: Makanan dan Minuman, Transportasi,
 Kebutuhan Kuliah, Internet dan Pulsa, Kebutuhan Pribadi, Hiburan, Kesehatan, Lainnya.
+Seeder juga mengisi 4 kategori pemasukan: Gaji, Beasiswa, Orang Tua, Lainnya.
 
 > Daftar pengeluaran awalnya kosong dan menampilkan pesan "Belum ada catatan
 > pengeluaran". Tambahkan data melalui form untuk melihatnya tampil.
@@ -169,7 +198,9 @@ tidak mengubah data MySQL Anda.
 
 ```
 app/
-├── Http/Controllers/PengeluaranController.php   # Controller
+├── Http/Controllers/PengeluaranController.php   # Controller pengeluaran
+├── Http/Controllers/PemasukanController.php     # Controller pemasukan
+├── Http/Controllers/RiwayatController.php       # Controller riwayat transaksi
 ├── Models/Kategori.php                          # Model kategori
 ├── Models/Transaksi.php                         # Model transaksi
 └── Services/TransaksiValidationService.php      # Aturan validasi bisnis
@@ -179,10 +210,14 @@ database/
 │   └── ..._create_transaksi_table.php
 └── seeders/KategoriSeeder.php                   # Data kategori contoh
 resources/views/
-├── layouts/app.blade.php                        # Layout + Bootstrap 5
-└── pengeluaran/index.blade.php                  # Form + daftar pengeluaran
+├── layouts/app.blade.php                        # Layout + Bootstrap 5 + navigasi
+├── pengeluaran/index.blade.php                  # Form + daftar pengeluaran
+├── pemasukan/index.blade.php                    # Form + daftar pemasukan
+└── riwayat/index.blade.php                      # Riwayat + filter + pagination
 routes/web.php                                   # Definisi URL
-tests/Feature/PengeluaranTest.php                # Pengujian fitur
+tests/Feature/PengeluaranTest.php                # Pengujian pengeluaran
+tests/Feature/PemasukanTest.php                  # Pengujian pemasukan
+tests/Feature/RiwayatTest.php                    # Pengujian riwayat
 ```
 
 ### Alur data dari Route sampai View
@@ -208,8 +243,8 @@ tests/Feature/PengeluaranTest.php                # Pengujian fitur
 
 | Field | Aturan | Pesan kesalahan |
 |---|---|---|
-| Nama | Wajib, maksimal 100 karakter | "Nama pengeluaran wajib diisi." / "Nama pengeluaran maksimal 100 karakter." |
-| Kategori | Wajib dipilih, harus ada di database, berjenis pengeluaran | "Kategori wajib dipilih dari daftar kategori pengeluaran." |
+| Nama | Wajib, maksimal 100 karakter | "Nama pengeluaran wajib diisi." / "Nama pengeluaran maksimal 100 karakter." (pemasukan: "Nama pemasukan ...") |
+| Kategori | Wajib dipilih, harus ada di database, jenis harus sesuai (pengeluaran/pemasukan) | "Kategori wajib dipilih dari daftar kategori pengeluaran." (pemasukan: "Kategori wajib dipilih dari daftar kategori pemasukan.") |
 | Nominal | Angka, lebih besar dari 0 | "Nominal harus berupa angka lebih besar dari 0." |
 | Tanggal | Wajib, format valid `YYYY-MM-DD` | "Tanggal wajib diisi dengan format yang valid." |
 | Keterangan | Opsional, maksimal 255 karakter | "Keterangan maksimal 255 karakter." |
@@ -220,7 +255,13 @@ dapat diuji (misalnya input 101 karakter tetap terkirim ke server dan ditolak La
 
 ## 17. Hasil Pengujian yang Sudah Dilakukan
 
-Pengujian otomatis (`php artisan test`) — **16 test, 53 assertion, semuanya lulus**:
+Pengujian otomatis (`php artisan test`) — **44 test, 141 assertion, semuanya lulus**:
+
+- `PengeluaranTest`: 16 test
+- `PemasukanTest`: 17 test
+- `RiwayatTest`: 11 test
+
+Cakupan pengujian pengeluaran:
 
 - halaman utama dapat dibuka tanpa login
 - daftar kosong menampilkan pesan "Belum ada catatan pengeluaran"
@@ -240,14 +281,27 @@ Pemeriksaan manual melalui browser/HTTP:
 - Pesan kesalahan tampil di bawah field yang salah dan isian sebelumnya tetap terisi
 - Data tidak valid tidak menambah baris baru di database
 
-Yang **belum** diverifikasi: pengujian BVA dan Basis Path Testing (dilakukan pada
-UTS/UAS), serta tampilan pada perangkat fisik (responsif menggunakan grid Bootstrap,
-belum diuji di perangkat nyata).
+### Pengujian BVA (UTS)
+
+BVA dilakukan pada fitur pengeluaran untuk aturan nama maksimal 100 karakter:
+
+| Test Case | Input | Hasil | Bukti |
+|---|---|---|---|
+| TC01 | nama 99 karakter | diterima, data tersimpan | `docs/bva-tc01-nama-99.png` |
+| TC02 | nama 100 karakter | diterima, data tersimpan | `docs/bva-tc02-nama-100.png` |
+| TC03 | nama 101 karakter | ditolak, pesan "Nama pengeluaran maksimal 100 karakter." | `docs/bva-tc03-nama-101.png` |
+
+Ketiga kasus berstatus **Pass**. Laporan lengkap ada di
+[`docs/laporan-uts-catatuang.md`](docs/laporan-uts-catatuang.md).
+
+Yang **belum** diverifikasi: Basis Path Testing (direncanakan pada UAS), serta
+tampilan pada perangkat fisik (responsif menggunakan grid Bootstrap, belum diuji di
+perangkat nyata).
 
 ## 18. Dokumentasi Sesi LLM
 
-Lihat folder [`docs/`](docs/) untuk petunjuk menyimpan salinan sesi chat yang
-digunakan dalam pengerjaan tugas.
+Lihat folder [`docs/`](docs/) untuk salinan sesi chat yang digunakan dalam
+pengerjaan tugas, termasuk transkrip Tugas 1 dan UTS.
 
 ## 19. Keamanan Data
 
@@ -260,6 +314,8 @@ sensitif. File `.env` tidak boleh diunggah ke GitHub.
 Aplikasi sudah berjalan di hosting gratis InfinityFree:
 
 - Alamat: **http://catatuang.gt.tc**
+- **Catatan:** hosting masih versi **Tugas 1** (hanya pencatatan pengeluaran).
+  Fitur UTS (pemasukan dan riwayat) baru ada di branch `uts` dan belum di-deploy.
 - PHP hosting: 8.4.28 (Laravel 13 membutuhkan minimal PHP 8.3)
 - Database: MySQL `sql300.infinityfree.com`, nama `if0_43663691_catatuang`
 

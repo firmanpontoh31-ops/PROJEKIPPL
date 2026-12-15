@@ -86,6 +86,64 @@ class TransaksiValidationService
     }
 
     /**
+     * Memvalidasi data form pemasukan.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed> data yang sudah bersih dan siap disimpan
+     *
+     * @throws ValidationException jika ada aturan yang dilanggar
+     */
+    public function validatePemasukan(array $input): array
+    {
+        $errors = [];
+
+        $nama = trim((string) ($input['nama'] ?? ''));
+
+        if ($nama === '') {
+            $errors['nama'] = 'Nama pemasukan wajib diisi.';
+        } elseif (mb_strlen($nama) > self::MAX_NAMA) {
+            $errors['nama'] = 'Nama pemasukan maksimal '.self::MAX_NAMA.' karakter.';
+        }
+
+        $nominal = $this->parseNominal($input['nominal'] ?? null);
+
+        if ($nominal === null || $nominal <= 0) {
+            $errors['nominal'] = 'Nominal harus berupa angka lebih besar dari 0.';
+        }
+
+        $kategori = $this->cariKategoriPemasukan($input['kategori_id'] ?? null);
+
+        if ($kategori === null) {
+            $errors['kategori_id'] = 'Kategori wajib dipilih dari daftar kategori pemasukan.';
+        }
+
+        $tanggal = trim((string) ($input['tanggal'] ?? ''));
+
+        if ($tanggal === '' || ! $this->tanggalValid($tanggal)) {
+            $errors['tanggal'] = 'Tanggal wajib diisi dengan format yang valid.';
+        }
+
+        $keterangan = trim((string) ($input['keterangan'] ?? ''));
+
+        if (mb_strlen($keterangan) > self::MAX_KETERANGAN) {
+            $errors['keterangan'] = 'Keterangan maksimal '.self::MAX_KETERANGAN.' karakter.';
+        }
+
+        if ($errors !== []) {
+            throw ValidationException::withMessages($errors);
+        }
+
+        return [
+            'kategori_id' => $kategori->id,
+            'jenis_transaksi' => Transaksi::JENIS_PEMASUKAN,
+            'nama' => $nama,
+            'nominal' => $nominal,
+            'tanggal' => $tanggal,
+            'keterangan' => $keterangan === '' ? null : $keterangan,
+        ];
+    }
+
+    /**
      * Mengubah input nominal menjadi angka.
      *
      * Menerima "25000", "25000.50", "25.000", atau "Rp 25.000".
@@ -112,6 +170,24 @@ class TransaksiValidationService
         }
 
         return (float) $bersih;
+    }
+
+    /**
+     * Mencari kategori pemasukan berdasarkan id.
+     */
+    protected function cariKategoriPemasukan(mixed $kategoriId): ?Kategori
+    {
+        if (! is_numeric($kategoriId)) {
+            return null;
+        }
+
+        $kategori = Kategori::find((int) $kategoriId);
+
+        if ($kategori === null || $kategori->jenis !== 'pemasukan') {
+            return null;
+        }
+
+        return $kategori;
     }
 
     /**

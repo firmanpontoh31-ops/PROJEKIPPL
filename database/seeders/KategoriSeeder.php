@@ -28,8 +28,22 @@ class KategoriSeeder extends Seeder
 
         foreach ($kategoriPengeluaran as $nama) {
             Kategori::updateOrCreate(
-                ['nama' => $nama],
+                ['nama' => $nama, 'jenis' => 'pengeluaran'],
                 ['jenis' => 'pengeluaran']
+            );
+        }
+
+        $kategoriPemasukan = [
+            'Gaji',
+            'Beasiswa',
+            'Orang Tua',
+            'Lainnya',
+        ];
+
+        foreach ($kategoriPemasukan as $nama) {
+            Kategori::updateOrCreate(
+                ['nama' => $nama, 'jenis' => 'pemasukan'],
+                ['jenis' => 'pemasukan']
             );
         }
     }

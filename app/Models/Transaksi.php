@@ -62,6 +62,14 @@ class Transaksi extends Model
     }
 
     /**
+     * Scope khusus data pemasukan.
+     */
+    public function scopePemasukan(Builder $query): Builder
+    {
+        return $query->where('jenis_transaksi', self::JENIS_PEMASUKAN);
+    }
+
+    /**
      * Format nominal menjadi Rupiah, contoh: Rp 25.000.
      */
     public function nominalRupiah(): string
